@@ -3,6 +3,8 @@
 
 ![Nature ASCII Scene](./nature-ascii.svg)
 
+<sub>Animated ASCII wilderness · Aurora ribbons · Electric storm flashes · Moonlit waterfall · Bioluminescent particles</sub>
+
 </div>
 
 <div align="center">
@@ -94,7 +96,7 @@ mission: "Fair resource distribution, ethical AI governance, and accessible
 
 <img src="./space-ascii.svg" width="100%" alt="Animated colourful ASCII galaxy with turbulent nebula, spiral arms, stars, comet, ringed gas giant, distant moon and orbital satellite"/>
 
-<sub>120 × 55 glyph matrix · Per-character colour · Turbulent nebula and spiral arms · Layered ringed planet · Distant moon, orbital satellite and animated starfield</sub>
+<sub>120 × 55 glyph matrix · Per-character colour · Turbulent nebula and spiral arms · Electric plasma filaments · Supernova pulses · Luminous ring glints · Distant moon, orbital satellite and animated starfield</sub>
 
 ## 🚀 Currently Building
 
