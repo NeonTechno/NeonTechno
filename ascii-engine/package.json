@@ -10,11 +10,11 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@sister.software/asciify": "^1.0.0",
-    "three": "^0.180.0"
+    "@sister.software/asciify": "^4.3.1",
+    "three": "^0.185.1"
   },
   "devDependencies": {
-    "@types/three": "^0.180.0",
+    "@types/three": "^0.185.1",
     "typescript": "^5.9.3",
     "vite": "^7.1.12"
   }
