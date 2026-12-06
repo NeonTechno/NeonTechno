@@ -12,7 +12,7 @@ Raea is deliberately not a runtime dependency. It is a separate GPU creative eng
 
 ## Run locally
 
-Requires Node.js 20.19+ or 22.12+ for Vite 7, and a browser with WebGL support.
+Requires Node.js 24+ (the current Asciify package requirement) and a browser with WebGL support.
 
 ```bash
 cd ascii-engine
