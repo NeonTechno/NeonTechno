@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  typecheck-and-build:
+  typecheck-test-and-build:
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -25,4 +25,5 @@ jobs:
       - run: npm install --package-lock-only --ignore-scripts
       - run: npm ci
       - run: npm run typecheck
+      - run: npm test
       - run: npm run build

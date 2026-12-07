@@ -17,12 +17,16 @@ export async function validateProfileArt() {
       noCanvasOrScript: !/<(canvas|script)\b/i.test(svg)
     };
     if (file === "nature-ascii.svg") {
-      checks.rainforestLayers = /canopy-drift/.test(svg) && /water-glint/.test(svg) && /ferns/.test(svg) && /wildlife/.test(svg);
+      // Engine-generated twilight valley: one <text> row per glyph row,
+      // a rich fill palette and the scene title.
+      checks.fullGlyphGrid = (svg.match(/data-cells="128"/g) || []).length >= 50;
+      checks.richPalette = (svg.match(/\.c\d+\{fill:/g) || []).length >= 8;
+      checks.sceneTitle = /THE LIVING WILD/.test(svg);
     }
     if (file === "space-ascii.svg") {
-      checks.denseGlyphField = (svg.match(/data-cells="120"/g) || []).length >= 110;
-      checks.orbitalDetails = /moon-clip/.test(svg) && /ORBITAL-07/.test(svg);
-      checks.galaxySystems = /ring-back/.test(svg) && /ring-front/.test(svg) && /animateMotion/.test(svg);
+      checks.fullGlyphGrid = (svg.match(/data-cells="128"/g) || []).length >= 50;
+      checks.richPalette = (svg.match(/\.c\d+\{fill:/g) || []).length >= 8;
+      checks.sceneTitle = /BEYOND THE VOID/.test(svg);
     }
     if (file === "cyber-city-ascii.svg") {
       checks.cityLayers = /NEON DISTRICT/.test(svg) && /AUTONOMOUS TRANSIT/.test(svg) && /windows-extra/.test(svg);
