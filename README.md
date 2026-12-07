@@ -1,9 +1,9 @@
 <!-- ═══════════════════════ ANIMATED TEXT/ASCII NATURE SCENE ═══════════════════════ -->
 <div align="center">
 
-![Nature ASCII Scene](./nature-ascii.svg)
+![Nature ASCII Scene](./assets/nature-ascii.gif)
 
-<sub>Animated ASCII wilderness · Aurora ribbons · Electric storm flashes · Moonlit waterfall · Bioluminescent particles</sub>
+<sub>Procedural ASCII wilderness · Aurora curtains · Moonlit waterfall and pool reflections · Drifting fog · Fireflies — fully seamless 12 s loop</sub>
 
 </div>
 
@@ -94,9 +94,11 @@ mission: "Fair resource distribution, ethical AI governance, and accessible
 <br/>
 
 
-<img src="./space-ascii.svg" width="100%" alt="Animated colourful ASCII galaxy with turbulent nebula, spiral arms, stars, comet, ringed gas giant, distant moon and orbital satellite"/>
+<img src="./assets/space-ascii.gif" width="100%" alt="Animated ASCII deep space: banded gas giant with storm spot, ringed planet, layered nebulae, twinkling stars, orbiting moon and a periodic comet"/>
 
-<sub>120 × 55 glyph matrix · Per-character colour · Turbulent nebula and spiral arms · Electric plasma filaments · Supernova pulses · Luminous ring glints · Distant moon, orbital satellite and animated starfield</sub>
+<sub>128 × 56 glyph matrix · Per-material character ramps · Banded gas giant with storm spot · Ringed world with Cassini gaps · Layered nebulae · Orbiting moon and a periodic comet — seamless 14 s loop</sub>
+
+<sub>Both scenes are rendered by a shared deterministic TypeScript glyph engine — <a href="./ascii-engine"><b>interactive browser renderer &amp; docs</b></a> · static fallbacks: <a href="./nature-ascii.svg">nature.svg</a> · <a href="./space-ascii.svg">space.svg</a></sub>
 
 ## 🚀 Currently Building
 
