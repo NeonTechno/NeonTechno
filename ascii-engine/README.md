@@ -1,49 +1,108 @@
-# ASCII Worlds — TypeScript renderer
+# ASCII Render Engine
 
-A procedural 3D-to-ASCII experiment for the NeonTechno GitHub profile.
+A deterministic, procedural ASCII animation engine in TypeScript. It renders
+cinematic animated scenes as glyph grids and exports them as the README-ready
+GIF/SVG assets in this repository — and it powers the interactive browser
+renderer from the same code.
 
-## Rendering stack
-
-- **Three.js** creates the source environment: terrain, canyon silhouettes, waterfall shader, atmospheric particles, stars, nebula and a ringed planet.
-- **@sister.software/asciify** converts the live WebGL render into coloured character art. It supports WebGL rendering and a Canvas2D fallback.
-- **Vite + TypeScript** provide the development and build pipeline.
-
-Raea is deliberately not a runtime dependency. It is a separate GPU creative engine worth evaluating for authored cinematic scenes, but it does not replace the ASCII conversion stage. The existing profile Mac is an older Intel-era machine, so this first implementation avoids requiring Raea's native desktop renderer.
-
-## Run locally
-
-Requires Node.js 24+ (the current Asciify package requirement) and a browser with WebGL support.
-
-```bash
-cd ascii-engine
-npm install
-npm run dev
+```
+SceneDefinition (procedural, periodic in loopDuration)
+        │  sample(u, v, t) → colour + material
+        ▼
+FrameRenderer ── supersample ▸ temporal blend ▸ tonemap ▸ dither ▸ glyph ramp ▸ hysteresis
+        │  GlyphGrid (char + colour + background per cell)
+        ├──────────────▶ WebGlyphPainter  ── Canvas2D, interactive app
+        └── Node export ▸ GlyphCanvas ─┬─ GIF (gifenc, diff frames)
+                                       ├─ SVG (per-row <text>, class palette)
+                                       └─ PNG posters
 ```
 
-Open the local URL printed by Vite. Switch between **Nature** and **Deep Space**. The hidden Three.js canvas is rendered to the visible ASCII canvas.
+## Scenes
 
-## Production build
+| Scene | Loop | Grid | What is inside |
+| --- | --- | --- | --- |
+| `nature` — THE LIVING WILD | 12 s | 128 × 56 | Layered lunar ridges, pine silhouettes, moonlit waterfall with scrolling flow texture, reflective pool (recursive reflection, ripple rings, foam, moon glint), drifting clouds and fog, two aurora curtains, 42 deterministic fireflies, one meteor per loop |
+| `space` — BEYOND THE VOID | 14 s | 128 × 56 | Banded gas giant with storm spot, ringed planet with Cassini gaps and planet shadow, three domain-warped nebulae, three star layers with twinkle subset, orbiting moon with occlusion, galactic dust band, cosmic dust motes, one comet pass per loop |
 
-```bash
-npm run typecheck
-npm run build
-npm run preview
-```
+Every time term is **periodic in `loopDuration`**: oscillations use
+`sin(ph·k)` with integer `k`, and scrolling textures sample a **noise
+cylinder** (`fbm3(cos(a·2π), sin(a·2π), …)`) so a texture can scroll forever
+and still return to its start. This is what makes the exports loop seamlessly.
 
-The static site is written to `dist/`. Deploy that directory to GitHub Pages, Vercel or another static host for an interactive live demo.
+## Rendering pipeline (`src/core`)
 
-## GitHub profile README constraint
+1. **Supersampled sampling** — each glyph cell averages an S×S block of
+   `scene.sample(u, v, t)`; the highest-luminance sub-sample decides the
+   material so thin bright features (stars, waterfall lip) survive.
+2. **Temporal blend** — continuous colours are blended with the previous
+   frame (default 0.3) *before* quantisation, which suppresses flicker
+   without smearing motion.
+3. **Grading** — vignette ▸ ACES-inspired tonemap ▸ contrast ▸ saturation ▸
+   gamma. Defaults: exposure 1.25, gamma 0.52, contrast 1.06, saturation 1.15.
+4. **Glyph selection** — per-material character ramps (water, foliage, rock,
+   sky, nebula, emissive), ordered dark→bright, e.g. the generic ramp
+   `" .':;irsXA253hMHGS#9B&@"`. A static Bayer 4×4 dither adds ±0.35 ramp
+   steps of texture, and glyph **hysteresis** (±1 index, 0.05 threshold)
+   stops characters flickering between similar densities.
+5. **Cell background** — a colour glow floor (`0.14 + lum²·0.2`) tints each
+   cell so dark regions still carry scene colour.
 
-GitHub README does not execute custom JavaScript, WebGL or a React app. The live renderer therefore belongs on a hosted page. For the README, export a short looping GIF or a static SVG/PNG preview from the rendered scene and embed that artifact. Do not link the README directly to this app expecting it to run inline.
+## Export pipeline (`src/export`)
 
-## Quality roadmap
+`npm run export -- --scenes all --fps 8 --quant 12 --colors 96 --cell 6x10`
 
-1. Benchmark ASCII cell density and colour fidelity on desktop and mobile.
-2. Add deterministic seeds so exported loops are reproducible.
-3. Capture frames and encode optimized GIF/WebP assets for the profile README.
-4. Add a dedicated renderer/export command and visual regression snapshots.
-5. Compare the same source scenes against textmode.js and Raea-authored renders before choosing a final production path.
+* **GIF** (`gif.ts` + `gifenc`): one global palette sampled from ~6 frames
+  (temporally stable colour), then **glyph-cell diff frames** — every frame
+  after the first only paints cells whose (char, colour, background) key
+  changed; unchanged cells are transparent with `dispose = keep`. Static
+  regions cost ~nothing per frame. Colours are quantised to `--quant` steps
+  per channel so sub-threshold drift does not create diffs, which also
+  lengthens LZW runs.
+* **SVG** (`svg-writer.ts`): per-row `<text xml:space="preserve"
+  textLength=…>` with `<tspan>` colour runs into a ≤20-class fill palette,
+  `data-cells` attributes for density validation, plus a CSS-only shimmer
+  (no script, no raster, GitHub-safe).
+* **PNG posters**: stills for previews/evidence (`assets/previews/`).
 
-## Notes
+Rendering the font: JetBrains Mono (OFL) via
+`@expo-google-fonts/jetbrains-mono`, registered from `node_modules` at export
+time and bundled as a Vite asset in the browser app. It is not committed.
 
-The scene is procedural rather than photogrammetric: it uses generated geometry and shaders, not stock footage or manually arranged SVG glyph rows. This is a stronger rendering foundation, but realistic final quality still depends on tuning geometry, lighting, composition, ASCII ramp and output resolution.
+### Measured results (128×56 grid, ss=3, quant 12, 96 colours, cell 6×10 → 768×560)
+
+| Asset | Frames | Size |
+| --- | --- | --- |
+| `assets/nature-ascii.gif` | 96 @ 8 fps | 3.3 MB |
+| `assets/space-ascii.gif` | 84 @ 6 fps | 4.3 MB |
+| `nature-ascii.svg` (static fallback) | — | 80 KB |
+| `space-ascii.svg` (static fallback) | — | 114 KB |
+
+Frame-diff rates at export settings: nature ≈ 36 % of cells per frame,
+space ≈ 50 % (twinkle subset + planet rotation + comet), which the diff-frame
+encoder compresses efficiently. The vitest suite asserts GIF header/loop
+bytes, SVG safety (no `<script>`/`<image>`), deterministic noise, palette
+monotonicity and the seamless-loop property (phase 0 vs phase 2π renders
+identically mid-stream).
+
+## Interactive app
+
+`npm run dev` (Vite) → scene switching, pause, colour/monochrome toggle and
+three quality presets (96×42 / 128×56 / 160×70). The browser painter mirrors
+the exporter's painter, so the interactive view matches the shipped assets.
+
+## Technology decisions
+
+* **Three.js / WebGL — removed.** The engine must be deterministic and run
+  headless in CI to produce the README assets; GPU rasterisation adds a
+  non-deterministic sampler and a browser-only runtime without improving
+  glyph-grid quality. All "3D" (sphere mapping, ring shadows, lighting) is
+  done analytically per sample instead.
+* **`@sister.software/asciify` — removed.** It converts raster images to
+  ASCII; the engine now samples scenes *per glyph cell* directly, which gives
+  per-material ramps, temporal blending and hysteresis that a post-process
+  converter cannot express.
+* **Raea (Rust/Bevy GPU renderer) — evaluated, not integrated.** It requires
+  a local GPU/Vulkan toolchain, cannot run in CI, and produces frames that
+  would still need conversion to glyph grids — no measurable benefit here.
+* **`gifenc` + `@napi-rs/canvas` — added.** Fast, dependency-light GIF89a
+  encoding and real font rasterisation for the shared painter.
