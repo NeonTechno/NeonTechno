@@ -70,52 +70,12 @@ describe("glyph palette", () => {
 describe("scene rendering", () => {
   const scenes = createScenes();
 
-  it("exposes all four profile scenes with sane definitions", () => {
-    expect(scenes.map((s) => s.id).sort()).toEqual(["nature", "peacock", "space", "world"]);
+  it("exposes both profile scenes with sane definitions", () => {
+    expect(scenes.map((s) => s.id).sort()).toEqual(["nature", "space"]);
     for (const scene of scenes) {
       expect(scene.loopDuration).toBeGreaterThan(0);
       expect(scene.title.length).toBeGreaterThan(0);
     }
-  });
-
-  it("world artwork loops seamlessly and keeps a two-hand composition", () => {
-    const scene = scenes.find((s) => s.id === "world")!;
-    const L = scene.loopDuration;
-    const opts = { gridWidth: 64, gridHeight: 28, supersample: 1 };
-    const a = new FrameRenderer(scene, opts);
-    const b = new FrameRenderer(scene, opts);
-    for (let i = 1; i < 12; i++) {
-      a.renderFrame((i / 12) * L);
-      b.renderFrame((i / 12) * L);
-    }
-    const start = a.renderFrame(0);
-    const end = b.renderFrame(L);
-    expect(end.cells.map((c) => c.char).join("")).toBe(
-      start.cells.map((c) => c.char).join(""),
-    );
-  });
-
-  it("peacock artwork loops seamlessly and keeps a bright fan", () => {
-    const scene = scenes.find((s) => s.id === "peacock")!;
-    const L = scene.loopDuration;
-    const opts = { gridWidth: 72, gridHeight: 32, supersample: 1 };
-    const a = new FrameRenderer(scene, opts);
-    const b = new FrameRenderer(scene, opts);
-    for (let i = 1; i < 12; i++) {
-      a.renderFrame((i / 12) * L);
-      b.renderFrame((i / 12) * L);
-    }
-    const start = a.renderFrame(0);
-    const end = b.renderFrame(L);
-    expect(end.cells.map((c) => c.char).join("")).toBe(
-      start.cells.map((c) => c.char).join(""),
-    );
-    // the fan must actually paint: a meaningful share of glyph cells should be
-    // non-space in the upper two thirds of the frame
-    const filled = start.cells
-      .slice(0, Math.floor(start.cells.length * (2 / 3)))
-      .filter((c) => c.char.trim().length > 0).length;
-    expect(filled).toBeGreaterThan(start.cells.length * 0.08);
   });
 
   it("produces finite samples with correct grid dimensions", () => {

@@ -23,7 +23,7 @@ export interface SceneSample {
 }
 
 export interface SceneDefinition {
-  id: string;
+  id: "nature" | "space";
   name: string;
   title: string;
   description: string;

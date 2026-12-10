@@ -23,8 +23,6 @@ FrameRenderer ── supersample ▸ temporal blend ▸ tonemap ▸ dither ▸ g
 | --- | --- | --- | --- |
 | `nature` — THE LIVING WILD | 12 s | 128 × 56 | Layered lunar ridges, pine silhouettes, moonlit waterfall with scrolling flow texture, reflective pool (recursive reflection, ripple rings, foam, moon glint), drifting clouds and fog, two aurora curtains, 42 deterministic fireflies, one meteor per loop |
 | `space` — BEYOND THE VOID | 14 s | 128 × 56 | Banded gas giant with storm spot, ringed planet with Cassini gaps and planet shadow, three domain-warped nebulae, three star layers with twinkle subset, orbiting moon with occlusion, galactic dust band, cosmic dust motes, one comet pass per loop |
-| `world` — WORLD IN OUR HANDS | 12 s | 128 × 56 | Two bare hands cradling a living Earth (palms tilted inward, fingers curving around the globe, thumbs angled in, wrists cropped after the palm), rich blue oceans, recognisable green continents, drifting clouds, atmospheric limb glow, travelling cloud shadows and ocean highlight sweep |
-| `peacock` — COSMIC PEACOCK | 14 s | 144 × 64 | Denser grid so the head stays legible: recognisable head with beak, dark-pupil eye and five-strand crest, S-curved emerald-to-turquoise neck, textured breast, visible legs on a sagging branch, and a fan of 9 primary + 8 filler feathers, each with shaft, layered barbs and a ringed eye marking (pupil → violet → cyan → teal → emerald → gold), shimmer, travelling glints, crest sway and drifting particles |
 
 Every time term is **periodic in `loopDuration`**: oscillations use
 `sin(ph·k)` with integer `k`, and scrolling textures sample a **noise
@@ -51,13 +49,7 @@ and still return to its start. This is what makes the exports loop seamlessly.
 
 ## Export pipeline (`src/export`)
 
-`npm run export -- --scenes all --quant 12 --colors 96`
-
-Each scene has a **preset** (`SCENE_PRESETS` in `src/export/cli.ts`) with the
-grid, cell aspect and frame rate that suit its composition — `--grid`,
-`--cell` and `--fps` override a preset for any run. Presets: world/nature/space
-128×56 @ 8 fps (world cell 6×10, nature/space cell 7×12), peacock 144×64 @ 6 fps
-(cell 5×9 — a taller, denser matrix so the head and feather eyes stay legible).
+`npm run export -- --scenes all --fps 8 --quant 12 --colors 96 --cell 6x10`
 
 * **GIF** (`gif.ts` + `gifenc`): one global palette sampled from ~6 frames
   (temporally stable colour), then **glyph-cell diff frames** — every frame
@@ -76,16 +68,12 @@ Rendering the font: JetBrains Mono (OFL) via
 `@expo-google-fonts/jetbrains-mono`, registered from `node_modules` at export
 time and bundled as a Vite asset in the browser app. It is not committed.
 
-### Measured results (per-scene presets, ss=3, quant 12, 96 colours)
+### Measured results (128×56 grid, ss=3, quant 12, 96 colours, cell 6×10 → 768×560)
 
 | Asset | Frames | Size |
 | --- | --- | --- |
-| `assets/world-ascii.gif` | 96 @ 8 fps | 1.0 MB |
-| `assets/peacock-ascii.gif` | 84 @ 6 fps | 0.9 MB |
 | `assets/nature-ascii.gif` | 96 @ 8 fps | 3.3 MB |
 | `assets/space-ascii.gif` | 84 @ 6 fps | 4.3 MB |
-| `world-ascii.svg` (static fallback) | — | 68 KB |
-| `peacock-ascii.svg` (static fallback) | — | 44 KB |
 | `nature-ascii.svg` (static fallback) | — | 80 KB |
 | `space-ascii.svg` (static fallback) | — | 114 KB |
 
