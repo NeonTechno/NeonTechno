@@ -28,7 +28,7 @@ function parseArgs(argv: string[]): CliArgs {
   const grid = (get("--grid") ?? "128x56").split("x").map(Number);
   const cell = (get("--cell") ?? "7x12").split("x").map(Number);
   const sceneArg = get("--scenes") ?? "all";
-  const all = ["nature", "space"];
+  const all = ["nature", "space", "peacock"];
   return {
     gridWidth: grid[0],
     gridHeight: grid[1],
