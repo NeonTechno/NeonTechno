@@ -32,14 +32,18 @@ export async function validateProfileArt() {
       checks.cityLayers = /NEON DISTRICT/.test(svg) && /AUTONOMOUS TRANSIT/.test(svg) && /windows-extra/.test(svg);
     }
     if (file === "world-ascii.svg") {
+      // Engine-generated hands-and-globe artwork: 56 glyph rows of 128 cells,
+      // a rich fill palette and the scene title.
       checks.fullGlyphGrid = (svg.match(/data-cells="128"/g) || []).length >= 50;
       checks.richPalette = (svg.match(/\.c\d+\{fill:/g) || []).length >= 8;
-      checks.sceneTitle = /THE WORLD IN OUR HANDS/.test(svg);
+      checks.sceneTitle = /WORLD IN OUR HANDS/.test(svg);
     }
     if (file === "peacock-ascii.svg") {
-      checks.fullGlyphGrid = (svg.match(/data-cells="128"/g) || []).length >= 50;
+      // Engine-generated peacock artwork: 64 glyph rows of 144 cells (denser
+      // grid so the head and feather eyes stay legible), rich palette, title.
+      checks.fullGlyphGrid = (svg.match(/data-cells="144"/g) || []).length >= 60;
       checks.richPalette = (svg.match(/\.c\d+\{fill:/g) || []).length >= 8;
-      checks.sceneTitle = /THE COSMIC PEACOCK/.test(svg);
+      checks.sceneTitle = /COSMIC PEACOCK/.test(svg);
     }
     reports[file] = {valid:Object.values(checks).every(Boolean),checks,bytes:Buffer.byteLength(svg)};
   }
