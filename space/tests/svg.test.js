@@ -30,22 +30,22 @@ test("deep field is a full engine-rendered glyph grid", async () => {
   assert.ok(svg.includes("BEYOND THE VOID"), "missing space scene title");
 });
 
-test("world environment is a full engine-rendered glyph grid", async () => {
+test("world artwork is a full engine-rendered glyph grid", async () => {
   const svg = await readFile(new URL("../../world-ascii.svg", import.meta.url), "utf8");
   const rows = (svg.match(/data-cells="128"/g) || []).length;
   assert.ok(rows >= 50, "expected >= 50 glyph rows, got " + rows);
   const palette = (svg.match(/\.c\d+\{fill:/g) || []).length;
   assert.ok(palette >= 8, "expected a rich fill palette, got " + palette);
-  assert.ok(svg.includes("THE WORLD IN OUR HANDS"), "missing world scene title");
+  assert.ok(svg.includes("WORLD IN OUR HANDS"), "missing world scene title");
 });
 
-test("peacock environment is a full engine-rendered glyph grid", async () => {
+test("peacock artwork is a full engine-rendered glyph grid", async () => {
   const svg = await readFile(new URL("../../peacock-ascii.svg", import.meta.url), "utf8");
-  const rows = (svg.match(/data-cells="128"/g) || []).length;
-  assert.ok(rows >= 50, "expected >= 50 glyph rows, got " + rows);
+  const rows = (svg.match(/data-cells="144"/g) || []).length;
+  assert.ok(rows >= 60, "expected >= 60 glyph rows, got " + rows);
   const palette = (svg.match(/\.c\d+\{fill:/g) || []).length;
   assert.ok(palette >= 8, "expected a rich fill palette, got " + palette);
-  assert.ok(svg.includes("THE COSMIC PEACOCK"), "missing peacock scene title");
+  assert.ok(svg.includes("COSMIC PEACOCK"), "missing peacock scene title");
 });
 
 test("neon district includes architecture, signage and transit detail", async () => {

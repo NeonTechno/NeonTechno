@@ -14,9 +14,6 @@ export const RAMPS: Record<MaterialId, string> = {
   [Material.Sky]: " .'`:*+xoX#@",
   [Material.Nebula]: " .,:;!*+xsXH#9@",
   [Material.Emissive]: " .:*xX#9@",
-  [Material.Skin]: " .,:;irsXA253hMHGS#9B&@",
-  [Material.Gold]: " .,:;!*+xX#9@",
-  [Material.Feather]: " .,:;^\"|!tyzCLYXH#",
 };
 
 /** Monochrome mode uses one ramp for everything. */

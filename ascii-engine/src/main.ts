@@ -5,8 +5,6 @@ import { FrameRenderer } from "./core/renderer.js";
 import { createScenes } from "./scenes/index.js";
 import { WebGlyphPainter } from "./web/painter.js";
 
-type SceneName = "nature" | "space" | "world" | "peacock";
-
 interface QualityPreset {
   label: string;
   gridWidth: number;
@@ -29,9 +27,20 @@ const fpsLabel = document.querySelector<HTMLElement>("#fps-label")!;
 
 const scenes = createScenes();
 const painter = new WebGlyphPainter({ fontUrl });
+
+// Scene buttons are generated from the shared scene registry so the web app
+// always offers exactly the scenes the README assets were exported from.
+const sceneButtonsHost = document.querySelector<HTMLElement>("#scene-buttons")!;
+scenes.forEach((scene, i) => {
+  const button = document.createElement("button");
+  button.dataset.scene = scene.id;
+  button.textContent = `${String(i + 1).padStart(2, "0")} · ${scene.title}`;
+  if (i === 0) button.classList.add("active");
+  sceneButtonsHost.appendChild(button);
+});
 const renderers = new Map<string, FrameRenderer>();
 
-let activeScene: SceneName = "nature";
+let activeScene: string = "nature";
 let qualityKey: keyof typeof QUALITY = "medium";
 let paused = false;
 let mono = false;
@@ -101,7 +110,7 @@ function frame(now: number): void {
   requestAnimationFrame(frame);
 }
 
-function selectScene(id: SceneName): void {
+function selectScene(id: string): void {
   activeScene = id;
   const scene = scenes.find((s) => s.id === id)!;
   title.textContent = scene.title;
@@ -113,7 +122,7 @@ function selectScene(id: SceneName): void {
 }
 
 document.querySelectorAll<HTMLButtonElement>("[data-scene]").forEach((b) => {
-  b.addEventListener("click", () => selectScene(b.dataset.scene as SceneName));
+  b.addEventListener("click", () => selectScene(b.dataset.scene!));
 });
 
 const motionToggle = document.querySelector<HTMLButtonElement>("#motion-toggle")!;
