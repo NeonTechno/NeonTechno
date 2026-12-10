@@ -1,15 +1,9 @@
 <!-- ═══════════════════════ ANIMATED TEXT/ASCII NATURE SCENE ═══════════════════════ -->
 <div align="center">
 
-![World In Our Hands ASCII Scene](./assets/world-ascii.gif)
+![Nature ASCII Scene](./assets/nature-ascii.gif)
 
-<sub>World In Our Hands · Two bare hands cradling a living Earth · Blue oceans, green continents, atmospheric glow — fully seamless 12 s loop</sub>
-
-<br/>
-
-![Cosmic Peacock ASCII Scene](./assets/peacock-ascii.gif)
-
-<sub>Cosmic peacock · Recognisable head with beak, eye and crest · Emerald-to-turquoise neck · Fan of individual feathers with ringed eyes — subtle 14 s loop</sub>
+<sub>Procedural ASCII wilderness · Aurora curtains · Moonlit waterfall and pool reflections · Drifting fog · Fireflies — fully seamless 12 s loop</sub>
 
 </div>
 
@@ -55,6 +49,16 @@ goal:
 mission: "Fair resource distribution, ethical AI governance, and accessible
           systems — built and proven in Ghana, designed for the world."
 ```
+
+<br/>
+
+<div align="center">
+
+<img src="./assets/world-ascii.gif" width="92%" alt="Animated ASCII artwork: a rotating Earth wrapped in drifting clouds and night-side city lights, inside a golden ornamental frame"/>
+
+<sub>THE WORLD IN OUR HANDS 🌍 · Procedural rotating Earth · Drifting clouds & city lights · Pulsing atmosphere · Golden frame — seamless 16 s loop</sub>
+
+</div>
 
 <br/>
 
@@ -104,7 +108,7 @@ mission: "Fair resource distribution, ethical AI governance, and accessible
 
 <sub>128 × 56 glyph matrix · Per-material character ramps · Banded gas giant with storm spot · Ringed world with Cassini gaps · Layered nebulae · Orbiting moon and a periodic comet — seamless 14 s loop</sub>
 
-<sub>All scenes are rendered by a shared deterministic TypeScript glyph engine — <a href="./ascii-engine"><b>interactive browser renderer &amp; docs</b></a> · static fallbacks: <a href="./world-ascii.svg">world.svg</a> · <a href="./peacock-ascii.svg">peacock.svg</a> · <a href="./nature-ascii.svg">nature.svg</a> · <a href="./space-ascii.svg">space.svg</a></sub>
+<sub>All four scenes are rendered by a shared deterministic TypeScript glyph engine — <a href="./ascii-engine"><b>interactive browser renderer &amp; docs</b></a> · static fallbacks: <a href="./nature-ascii.svg">nature.svg</a> · <a href="./space-ascii.svg">space.svg</a> · <a href="./world-ascii.svg">world.svg</a> · <a href="./peacock-ascii.svg">peacock.svg</a></sub>
 
 ## 🚀 Currently Building
 
@@ -137,6 +141,16 @@ University of Cape Coast Robotics Team's 2026 season.
 </td>
 </tr>
 </table>
+
+<br/>
+
+<div align="center">
+
+<img src="./assets/peacock-ascii.gif" width="92%" alt="Animated ASCII artwork: a majestic peacock with a fully spread fan of individually eyed feathers shimmering in emerald, turquoise, gold and violet over a quiet cosmos"/>
+
+<sub>THE COSMIC PEACOCK 🦚 · 38-feather procedural fan · Individual ocelli with bronze-gold, sapphire and emerald rings · Barb chevrons & travelling shimmer · Iridescent crest and body — seamless 12 s loop</sub>
+
+</div>
 
 <br/>
 

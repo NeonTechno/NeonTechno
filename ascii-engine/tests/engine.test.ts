@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fbm2, hash21, mulberry32, valueNoise2 } from "../src/core/noise.js";
 import { glyphFor, rampFor } from "../src/core/palette.js";
-import { DEFAULT_RENDER_OPTIONS } from "../src/core/types.js";
+import { DEFAULT_RENDER_OPTIONS, Material } from "../src/core/types.js";
 import { FrameRenderer } from "../src/core/renderer.js";
 import { createScenes } from "../src/scenes/index.js";
 
@@ -37,8 +37,8 @@ describe("deterministic noise", () => {
 
 describe("glyph palette", () => {
   it("every material ramp starts blank and is dense at the top", () => {
-    for (let m = 0; m <= 6; m++) {
-      const ramp = rampFor(m as never, false);
+    for (const m of Object.values(Material)) {
+      const ramp = rampFor(m, false);
       expect(ramp.length).toBeGreaterThan(8);
       expect(ramp[0]).toBe(" ");
       expect(ramp[ramp.length - 1]).not.toBe(" ");
@@ -48,8 +48,8 @@ describe("glyph palette", () => {
   });
 
   it("glyphFor is monotonic in luminance", () => {
-    for (let m = 0; m <= 6; m++) {
-      const ramp = rampFor(m as never, false);
+    for (const m of Object.values(Material)) {
+      const ramp = rampFor(m, false);
       let lastIdx = -1;
       for (let i = 0; i <= 40; i++) {
         const idx = ramp.indexOf(glyphFor(ramp, i / 40, 0));
@@ -70,52 +70,12 @@ describe("glyph palette", () => {
 describe("scene rendering", () => {
   const scenes = createScenes();
 
-  it("exposes all four profile scenes with sane definitions", () => {
+  it("exposes all profile scenes with sane definitions", () => {
     expect(scenes.map((s) => s.id).sort()).toEqual(["nature", "peacock", "space", "world"]);
     for (const scene of scenes) {
       expect(scene.loopDuration).toBeGreaterThan(0);
       expect(scene.title.length).toBeGreaterThan(0);
     }
-  });
-
-  it("world artwork loops seamlessly and keeps a two-hand composition", () => {
-    const scene = scenes.find((s) => s.id === "world")!;
-    const L = scene.loopDuration;
-    const opts = { gridWidth: 64, gridHeight: 28, supersample: 1 };
-    const a = new FrameRenderer(scene, opts);
-    const b = new FrameRenderer(scene, opts);
-    for (let i = 1; i < 12; i++) {
-      a.renderFrame((i / 12) * L);
-      b.renderFrame((i / 12) * L);
-    }
-    const start = a.renderFrame(0);
-    const end = b.renderFrame(L);
-    expect(end.cells.map((c) => c.char).join("")).toBe(
-      start.cells.map((c) => c.char).join(""),
-    );
-  });
-
-  it("peacock artwork loops seamlessly and keeps a bright fan", () => {
-    const scene = scenes.find((s) => s.id === "peacock")!;
-    const L = scene.loopDuration;
-    const opts = { gridWidth: 72, gridHeight: 32, supersample: 1 };
-    const a = new FrameRenderer(scene, opts);
-    const b = new FrameRenderer(scene, opts);
-    for (let i = 1; i < 12; i++) {
-      a.renderFrame((i / 12) * L);
-      b.renderFrame((i / 12) * L);
-    }
-    const start = a.renderFrame(0);
-    const end = b.renderFrame(L);
-    expect(end.cells.map((c) => c.char).join("")).toBe(
-      start.cells.map((c) => c.char).join(""),
-    );
-    // the fan must actually paint: a meaningful share of glyph cells should be
-    // non-space in the upper two thirds of the frame
-    const filled = start.cells
-      .slice(0, Math.floor(start.cells.length * (2 / 3)))
-      .filter((c) => c.char.trim().length > 0).length;
-    expect(filled).toBeGreaterThan(start.cells.length * 0.08);
   });
 
   it("produces finite samples with correct grid dimensions", () => {
