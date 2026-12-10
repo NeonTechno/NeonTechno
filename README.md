@@ -52,6 +52,16 @@ mission: "Fair resource distribution, ethical AI governance, and accessible
 
 <br/>
 
+<div align="center">
+
+<img src="./assets/world-ascii.gif" width="92%" alt="Animated ASCII artwork: a rotating Earth wrapped in drifting clouds and night-side city lights, cradled by two steady hands inside a golden ornamental frame"/>
+
+<sub>THE WORLD IN OUR HANDS 🌍 · Procedural rotating Earth · Drifting clouds & city lights · Bezier-drawn hands with ink outlines · Pulsing atmosphere · Golden frame — seamless 16 s loop</sub>
+
+</div>
+
+<br/>
+
 ## 🛠️ Skills & Tech Stack
 
 <div align="center">
@@ -98,7 +108,7 @@ mission: "Fair resource distribution, ethical AI governance, and accessible
 
 <sub>128 × 56 glyph matrix · Per-material character ramps · Banded gas giant with storm spot · Ringed world with Cassini gaps · Layered nebulae · Orbiting moon and a periodic comet — seamless 14 s loop</sub>
 
-<sub>Both scenes are rendered by a shared deterministic TypeScript glyph engine — <a href="./ascii-engine"><b>interactive browser renderer &amp; docs</b></a> · static fallbacks: <a href="./nature-ascii.svg">nature.svg</a> · <a href="./space-ascii.svg">space.svg</a></sub>
+<sub>All four scenes are rendered by a shared deterministic TypeScript glyph engine — <a href="./ascii-engine"><b>interactive browser renderer &amp; docs</b></a> · static fallbacks: <a href="./nature-ascii.svg">nature.svg</a> · <a href="./space-ascii.svg">space.svg</a> · <a href="./world-ascii.svg">world.svg</a> · <a href="./peacock-ascii.svg">peacock.svg</a></sub>
 
 ## 🚀 Currently Building
 
@@ -131,6 +141,16 @@ University of Cape Coast Robotics Team's 2026 season.
 </td>
 </tr>
 </table>
+
+<br/>
+
+<div align="center">
+
+<img src="./assets/peacock-ascii.gif" width="92%" alt="Animated ASCII artwork: a majestic peacock with a fully spread fan of individually eyed feathers shimmering in emerald, turquoise, gold and violet over a quiet cosmos"/>
+
+<sub>THE COSMIC PEACOCK 🦚 · 38-feather procedural fan · Individual ocelli with bronze-gold, sapphire and emerald rings · Barb chevrons & travelling shimmer · Iridescent crest and body — seamless 12 s loop</sub>
+
+</div>
 
 <br/>
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fbm2, hash21, mulberry32, valueNoise2 } from "../src/core/noise.js";
 import { glyphFor, rampFor } from "../src/core/palette.js";
-import { DEFAULT_RENDER_OPTIONS } from "../src/core/types.js";
+import { DEFAULT_RENDER_OPTIONS, Material } from "../src/core/types.js";
 import { FrameRenderer } from "../src/core/renderer.js";
 import { createScenes } from "../src/scenes/index.js";
 
@@ -37,8 +37,8 @@ describe("deterministic noise", () => {
 
 describe("glyph palette", () => {
   it("every material ramp starts blank and is dense at the top", () => {
-    for (let m = 0; m <= 6; m++) {
-      const ramp = rampFor(m as never, false);
+    for (const m of Object.values(Material)) {
+      const ramp = rampFor(m, false);
       expect(ramp.length).toBeGreaterThan(8);
       expect(ramp[0]).toBe(" ");
       expect(ramp[ramp.length - 1]).not.toBe(" ");
@@ -48,8 +48,8 @@ describe("glyph palette", () => {
   });
 
   it("glyphFor is monotonic in luminance", () => {
-    for (let m = 0; m <= 6; m++) {
-      const ramp = rampFor(m as never, false);
+    for (const m of Object.values(Material)) {
+      const ramp = rampFor(m, false);
       let lastIdx = -1;
       for (let i = 0; i <= 40; i++) {
         const idx = ramp.indexOf(glyphFor(ramp, i / 40, 0));
@@ -70,8 +70,8 @@ describe("glyph palette", () => {
 describe("scene rendering", () => {
   const scenes = createScenes();
 
-  it("exposes both profile scenes with sane definitions", () => {
-    expect(scenes.map((s) => s.id).sort()).toEqual(["nature", "space"]);
+  it("exposes all profile scenes with sane definitions", () => {
+    expect(scenes.map((s) => s.id).sort()).toEqual(["nature", "peacock", "space", "world"]);
     for (const scene of scenes) {
       expect(scene.loopDuration).toBeGreaterThan(0);
       expect(scene.title.length).toBeGreaterThan(0);

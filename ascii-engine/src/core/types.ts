@@ -13,6 +13,9 @@ export const Material = {
   Sky: 4,
   Nebula: 5,
   Emissive: 6,
+  Skin: 7,
+  Gold: 8,
+  Feather: 9,
 } as const;
 export type MaterialId = (typeof Material)[keyof typeof Material];
 
@@ -23,7 +26,7 @@ export interface SceneSample {
 }
 
 export interface SceneDefinition {
-  id: "nature" | "space";
+  id: "nature" | "space" | "world" | "peacock";
   name: string;
   title: string;
   description: string;
