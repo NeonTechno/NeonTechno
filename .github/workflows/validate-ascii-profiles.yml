@@ -7,8 +7,6 @@ on:
       - "nature-ascii.svg"
       - "space-ascii.svg"
       - "cyber-city-ascii.svg"
-      - "world-ascii.svg"
-      - "peacock-ascii.svg"
       - "space/**"
       - ".github/workflows/validate-ascii-profiles.yml"
   push:
@@ -18,8 +16,6 @@ on:
       - "nature-ascii.svg"
       - "space-ascii.svg"
       - "cyber-city-ascii.svg"
-      - "world-ascii.svg"
-      - "peacock-ascii.svg"
       - "space/**"
       - ".github/workflows/validate-ascii-profiles.yml"
   workflow_dispatch:

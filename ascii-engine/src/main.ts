@@ -5,7 +5,7 @@ import { FrameRenderer } from "./core/renderer.js";
 import { createScenes } from "./scenes/index.js";
 import { WebGlyphPainter } from "./web/painter.js";
 
-type SceneName = "nature" | "space" | "world" | "peacock";
+type SceneName = "nature" | "space";
 
 interface QualityPreset {
   label: string;

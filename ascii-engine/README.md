@@ -23,8 +23,6 @@ FrameRenderer ── supersample ▸ temporal blend ▸ tonemap ▸ dither ▸ g
 | --- | --- | --- | --- |
 | `nature` — THE LIVING WILD | 12 s | 128 × 56 | Layered lunar ridges, pine silhouettes, moonlit waterfall with scrolling flow texture, reflective pool (recursive reflection, ripple rings, foam, moon glint), drifting clouds and fog, two aurora curtains, 42 deterministic fireflies, one meteor per loop |
 | `space` — BEYOND THE VOID | 14 s | 128 × 56 | Banded gas giant with storm spot, ringed planet with Cassini gaps and planet shadow, three domain-warped nebulae, three star layers with twinkle subset, orbiting moon with occlusion, galactic dust band, cosmic dust motes, one comet pass per loop |
-| `world` — THE WORLD IN OUR HANDS | 16 s | 128 × 56 | Procedural Earth (fbm continents, polar ice, drifting cloud layer, ocean specular, night-side city lights) pulsing atmosphere, ocean specular glint, night-side city lights, pulsing atmosphere, orbiting motes, twinkling stars, golden ornamental frame |
-| `peacock` — THE COSMIC PEACOCK | 12 s | 128 × 56 | 38-feather two-layer fan (19 front + 19 back) with per-feather ocelli (dark core, sapphire, bronze-gold, emerald rings, cyan glint, dark corona), barb chevrons, travelling gold shimmer, iridescent body/neck/head with crest tufts, legs on a bark-textured branch, floating dust motes |
 
 Every time term is **periodic in `loopDuration`**: oscillations use
 `sin(ph·k)` with integer `k`, and scrolling textures sample a **noise
@@ -76,12 +74,8 @@ time and bundled as a Vite asset in the browser app. It is not committed.
 | --- | --- | --- |
 | `assets/nature-ascii.gif` | 96 @ 8 fps | 3.3 MB |
 | `assets/space-ascii.gif` | 84 @ 6 fps | 4.3 MB |
-| `assets/world-ascii.gif` | 128 @ 8 fps | 2.4 MB |
-| `assets/peacock-ascii.gif` | 96 @ 8 fps | 3.9 MB |
 | `nature-ascii.svg` (static fallback) | — | 80 KB |
 | `space-ascii.svg` (static fallback) | — | 114 KB |
-| `world-ascii.svg` (static fallback) | — | 54 KB |
-| `peacock-ascii.svg` (static fallback) | — | 65 KB |
 
 Frame-diff rates at export settings: nature ≈ 36 % of cells per frame,
 space ≈ 50 % (twinkle subset + planet rotation + comet), which the diff-frame

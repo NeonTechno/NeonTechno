@@ -5,7 +5,7 @@ import { validateProfileArt } from "../validate-svg.mjs";
 
 test("all profile environments are valid animated text-based SVGs", async () => {
   const reports = await validateProfileArt();
-  assert.equal(Object.keys(reports).length, 5);
+  assert.equal(Object.keys(reports).length, 3);
   for (const [file, report] of Object.entries(reports)) {
     assert.equal(report.valid, true, file + ": " + JSON.stringify(report.checks));
     assert.ok(report.bytes > 1000, file + " unexpectedly small");
@@ -28,24 +28,6 @@ test("deep field is a full engine-rendered glyph grid", async () => {
   const palette = (svg.match(/\.c\d+\{fill:/g) || []).length;
   assert.ok(palette >= 8, "expected a rich fill palette, got " + palette);
   assert.ok(svg.includes("BEYOND THE VOID"), "missing space scene title");
-});
-
-test("world environment is a full engine-rendered glyph grid", async () => {
-  const svg = await readFile(new URL("../../world-ascii.svg", import.meta.url), "utf8");
-  const rows = (svg.match(/data-cells="128"/g) || []).length;
-  assert.ok(rows >= 50, "expected >= 50 glyph rows, got " + rows);
-  const palette = (svg.match(/\.c\d+\{fill:/g) || []).length;
-  assert.ok(palette >= 8, "expected a rich fill palette, got " + palette);
-  assert.ok(svg.includes("THE WORLD IN OUR HANDS"), "missing world scene title");
-});
-
-test("peacock environment is a full engine-rendered glyph grid", async () => {
-  const svg = await readFile(new URL("../../peacock-ascii.svg", import.meta.url), "utf8");
-  const rows = (svg.match(/data-cells="128"/g) || []).length;
-  assert.ok(rows >= 50, "expected >= 50 glyph rows, got " + rows);
-  const palette = (svg.match(/\.c\d+\{fill:/g) || []).length;
-  assert.ok(palette >= 8, "expected a rich fill palette, got " + palette);
-  assert.ok(svg.includes("THE COSMIC PEACOCK"), "missing peacock scene title");
 });
 
 test("neon district includes architecture, signage and transit detail", async () => {
