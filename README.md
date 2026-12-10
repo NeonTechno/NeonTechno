@@ -97,7 +97,6 @@ mission: "Fair resource distribution, ethical AI governance, and accessible
 <img src="./assets/space-ascii.gif" width="100%" alt="Animated ASCII deep space: banded gas giant with storm spot, ringed planet, layered nebulae, twinkling stars, orbiting moon and a periodic comet"/>
 
 
-<sub>All three scenes are rendered by a shared deterministic TypeScript glyph engine — <a href="./ascii-engine"><b>interactive browser renderer &amp; docs</b></a> · static fallbacks: <a href="./nature-ascii.svg">nature.svg</a> · <a href="./space-ascii.svg">space.svg</a> · <a href="./peacock-ascii.svg">peacock.svg</a></sub>
 
 ## 🚀 Currently Building
 
