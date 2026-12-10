@@ -3,7 +3,7 @@
 
 ![Nature ASCII Scene](./assets/nature-ascii.gif)
 
-<sub>Procedural ASCII wilderness · Aurora curtains · Moonlit waterfall and pool reflections · Drifting fog · Fireflies — fully seamless 12 s loop</sub>
+
 
 </div>
 
@@ -96,7 +96,6 @@ mission: "Fair resource distribution, ethical AI governance, and accessible
 
 <img src="./assets/space-ascii.gif" width="100%" alt="Animated ASCII deep space: banded gas giant with storm spot, ringed planet, layered nebulae, twinkling stars, orbiting moon and a periodic comet"/>
 
-<sub>128 × 56 glyph matrix · Per-material character ramps · Banded gas giant with storm spot · Ringed world with Cassini gaps · Layered nebulae · Orbiting moon and a periodic comet — seamless 14 s loop</sub>
 
 <sub>All three scenes are rendered by a shared deterministic TypeScript glyph engine — <a href="./ascii-engine"><b>interactive browser renderer &amp; docs</b></a> · static fallbacks: <a href="./nature-ascii.svg">nature.svg</a> · <a href="./space-ascii.svg">space.svg</a> · <a href="./peacock-ascii.svg">peacock.svg</a></sub>
 
@@ -138,7 +137,7 @@ University of Cape Coast Robotics Team's 2026 season.
 
 <img src="./assets/peacock-ascii.gif" width="92%" alt="Animated ASCII artwork: a majestic peacock with a fully spread fan of individually eyed feathers shimmering in emerald, turquoise, gold and violet over a quiet cosmos"/>
 
-<sub>THE COSMIC PEACOCK 🦚 · 38-feather procedural fan · Individual ocelli with bronze-gold, sapphire and emerald rings · Barb chevrons & travelling shimmer · Iridescent crest and body — seamless 12 s loop</sub>
+<sub> 🦚 </sub>
 
 </div>
 
